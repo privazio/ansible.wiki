@@ -1,5 +1,3 @@
-# OpenNebula Ansible Design Guidelines
-
 _This page is currently a draft for comments_
 
 ## Introduction
