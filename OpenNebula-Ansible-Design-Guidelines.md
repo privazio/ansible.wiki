@@ -33,6 +33,20 @@ A good starting point is to mimic the OpenNebula XMLRPC api. If possible: use th
 
 OpenNebula uses a "templating" system. Most API calls take a set of minimal parameters and a template. By making the "fixed" parameters minimal and using a fairly generic "template", maintainability improves considerably (at the expense of the quality of the interfaces).
 
-Ansible modules must also take advantage of this system and take a "template", when pertinent. 
+Ansible modules must also take advantage of this construct and take a "template" parameter when pertinent. This will make modules more maintainable.
+
+### D.1 The right balance 
+
+Generally speaking Ansible modules tend to use specific parameters for each possible option. However there are already modules using inline templating too such as docker_service that can inline a docker_compose definition as parameter.
+
+It is understandable that docker_service uses inline templating due to the complexity of the data structure and the probability of upcoming changes. OpenNebula fits well this category too.
+
+The question is achieving the right balance between a modules where everything is specified in the template, forcing ansible users to know the inners of the templates, and modules were all possible configurations are handled in specific parameters, which will result in very difficult to maintain code, let alone module compatibility with multiple OpenNebula platform versions.
+
+As a guideline we can rely on decisions made by OpenNebula itself. By looking at Sunstone UI, Templates are considered "advanced",  while UI controls have been created for some specific options, which are those most frequently used.
+
+As a starting point ansible modules should take an inline template (considered advanced) and provide arguments for those options that have their own UI controls in Sunstone.
+
+Our ultimate goal should be to limit parametrization to that 20% of options that make 80% of the use cases, and leave the rest to inline templates.
 
 
