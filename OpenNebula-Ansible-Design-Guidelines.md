@@ -21,6 +21,8 @@ To provide some examples: When automating in use case 3, it makes sense to use a
 
 Ansible provides a lot of guidelines for writing modules, plug-ins, etc. We must rely on those when taking our design decisions so that we fit nicely in the ansible ecosystem. These can also be used to decide which design option is better.
 
+Ansible includes already many other well established cloud modules. Our design decisions should also be influenced by the patterns we observe in these modules. 
+
 ## C. Part of a Family
 
 We must not only fit Ansible, but also integrate in the OpenNebula family. 
@@ -73,7 +75,9 @@ Ansible modules must also take advantage of this construct and take a "template"
 
 ### D.1 The right balance 
 
-Generally speaking Ansible modules tend to use specific parameters for each possible option. However there are already modules using inline templating too such as docker_service that can inline a docker_compose definition as parameter.
+Generally speaking Ansible modules tend to use specific parameters for each possible option. A key side benefit of specific parameters is that they get documented properly. 
+
+However there are already modules using inline templating too such as docker_service that can inline a docker_compose definition as parameter. The ansible module references docker_compose as the source of documentation.
 
 It is understandable that docker_service uses inline templating due to the complexity of the data structure and the probability of upcoming changes. OpenNebula fits well this category too.
 
