@@ -73,7 +73,7 @@ OpenNebula uses a "templating" system. Most API calls take a set of minimal para
 
 Ansible modules must also take advantage of this construct and take a "template" parameter when pertinent. This will make modules more maintainable.
 
-### D.1 The right balance 
+### E.1 The right balance 
 
 Generally speaking Ansible modules tend to use specific parameters for each possible option. A key side benefit of specific parameters is that they get documented properly. 
 
